@@ -72,13 +72,31 @@ app.listen(port, () => {
     console.log(`🌐 Web サーバーがポート ${port} で起動しました`);
 });
 
-
 console.log('🔄 Discord に接続中...');
+
+client.on('clientReady', () => {
+    console.log(`✅ Bot起動成功: ${client.user.tag}`);
+});
+
+client.on('shardError', error => {
+    console.error('❌ Shard Error:', error);
+});
+
+client.on('shardDisconnect', (event, shardId) => {
+    console.error(`❌ Shard ${shardId} 切断:`, event.code);
+});
+
+client.on('shardReconnecting', shardId => {
+    console.log(`🔄 Shard ${shardId} 再接続中`);
+});
+
 client.login(process.env.DISCORD_TOKEN)
-    .catch(error => {
-        console.error('❌ ログインに失敗しました:', error);
-        process.exit(1);
-    });
+    .then(() => {
+        console.log('✅ Discordログイン成功');
+    })
+    .catch(error => {
+        console.error('❌ Discordログイン失敗:', error);
+    });
 
 // 次鯖の回答記録
 let nextServerVotes = {
