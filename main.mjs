@@ -118,7 +118,7 @@ function lotteryByWeight(channelId, arr, weight) {
       // 特別演出
       if (
         arr[i] ===
-        "【えななん(超最高)】　なんなん？えななん♡"
+        "【えななん(大大吉)】　なんなん？えななん♡"
       ) {
         channel.send(
           "<:image07:1427209421683167333><:image07:1427209421683167333><:image07:1427209421683167333><:image07:1427209421683167333><:image07:1427209421683167333><:image07:1427209421683167333>"
@@ -135,11 +135,11 @@ function lotteryByWeight(channelId, arr, weight) {
 // ===== おみくじ用 共通関数 =====
 function drawStar() {
   const table = [
-    { star: 5, weight: 3 },
-    { star: 4, weight: 3 },
-    { star: 3, weight: 3 },
-    { star: 2, weight: 2 },
-    { star: 1, weight: 1 }
+    { star: 5, weight: 6 },
+    { star: 4, weight: 6 },
+    { star: 3, weight: 6 },
+    { star: 2, weight: 4 },
+    { star: 1, weight: 2 }
   ];
 
   const total = table.reduce((s, t) => s + t.weight, 0);
