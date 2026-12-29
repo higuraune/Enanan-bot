@@ -173,10 +173,10 @@ function lotteryByWeight(channelId, arr, weight) {
 // ===== おみくじ用 共通関数 =====
 function drawStar() {
   const table = [
-    { star: 5, weight: 8 },
-    { star: 4, weight: 6 },
-    { star: 3, weight: 5 },
-    { star: 2, weight: 4 },
+    { star: 5, weight: 6 },
+    { star: 4, weight: 5 },
+    { star: 3, weight: 4 },
+    { star: 2, weight: 3 },
     { star: 1, weight: 2 }
   ];
 
