@@ -128,14 +128,6 @@ setTimeout(() => {
     }
 }, 30000);
 
-client.login(process.env.DISCORD_TOKEN)
-    .then(() => {
-        console.log('✅ Discordログイン成功');
-    })
-    .catch(error => {
-        console.error('❌ Discordログイン失敗:', error);
-    });
-
 // 次鯖の回答記録
 let nextServerVotes = {
   yes: [],
