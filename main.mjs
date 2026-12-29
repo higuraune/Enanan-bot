@@ -238,6 +238,11 @@ client.on("messageCreate", async (message) => {
     await message.channel.send({ files: [file] });
   }
 
+  if (message.content === "!辛麵") {
+    const file = new AttachmentBuilder("./image/karamen.png");
+    await message.channel.send({ files: [file] });
+  }
+  
   // --- おみくじ ---
   if (
     message.content.match(/!おみくじ/) ||
