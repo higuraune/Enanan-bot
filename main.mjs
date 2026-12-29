@@ -74,21 +74,59 @@ app.listen(port, () => {
 
 console.log('🔄 Discord に接続中...');
 
-client.on('clientReady', () => {
-    console.log(`✅ Bot起動成功: ${client.user.tag}`);
+client.on('debug', message => {
+    console.log('[Discord DEBUG]', message);
+});
+
+client.on('warn', message => {
+    console.warn('[Discord WARN]', message);
+});
+
+client.on('error', error => {
+    console.error('[Discord ERROR]', error);
 });
 
 client.on('shardError', error => {
-    console.error('❌ Shard Error:', error);
+    console.error('[SHARD ERROR]', error);
 });
 
 client.on('shardDisconnect', (event, shardId) => {
-    console.error(`❌ Shard ${shardId} 切断:`, event.code);
+    console.error('[SHARD DISCONNECT]', {
+        shardId,
+        code: event.code,
+        reason: event.reason
+    });
 });
 
-client.on('shardReconnecting', shardId => {
-    console.log(`🔄 Shard ${shardId} 再接続中`);
+client.on('shardReady', shardId => {
+    console.log(`✅ Shard ${shardId} READY`);
 });
+
+client.once('clientReady', () => {
+    console.log(`✅ Bot起動成功: ${client.user.tag}`);
+});
+
+client.login(process.env.DISCORD_TOKEN)
+    .then(() => {
+        console.log('✅ Discordログイン成功');
+    })
+    .catch(error => {
+        console.error('❌ Discordログイン失敗:', error);
+    });
+
+// 30秒後に接続状態を確認
+setTimeout(() => {
+    if (!client.isReady()) {
+        console.error('⚠️ BotがReadyになっていません');
+
+        console.log('Shard状態:',
+            [...client.ws.shards.values()].map(shard => ({
+                id: shard.id,
+                status: shard.status
+            }))
+        );
+    }
+}, 30000);
 
 client.login(process.env.DISCORD_TOKEN)
     .then(() => {
