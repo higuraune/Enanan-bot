@@ -135,11 +135,11 @@ function lotteryByWeight(channelId, arr, weight) {
 // ===== おみくじ用 共通関数 =====
 function drawStar() {
   const table = [
-    { star: 5, weight: 14 },
-    { star: 4, weight: 8 },
-    { star: 3, weight: 6 },
-    { star: 2, weight: 4 },
-    { star: 1, weight: 2 }
+    { star: 5, weight: 3 },
+    { star: 4, weight: 3 },
+    { star: 3, weight: 3 },
+    { star: 2, weight: 2 },
+    { star: 1, weight: 1 }
   ];
 
   const total = table.reduce((s, t) => s + t.weight, 0);
@@ -160,7 +160,7 @@ function calcRank(detail) {
     Object.values(detail).reduce((a, b) => a + b, 0) /
     Object.values(detail).length;
 
-  if (avg >= 4.5) return "えななん<:image07:1427209421683167333>(超最高)";
+  if (avg >= 4.5) return "えななん<:image07:1427209421683167333>(大大吉)";
   if (avg >= 4.0) return "大吉";
   if (avg >= 3.6) return "吉";
   if (avg >= 3.2) return "中吉";
@@ -217,7 +217,7 @@ client.on("messageCreate", async (message) => {
       "【中吉】　ふーん？ いいんじゃない？",
       "【小吉】　んーー？",
       "【末吉】　あ……",
-      "【えななん(超最高)】　なんなん？えななん♡",
+      "【えななん(大大吉)】　なんなん？えななん♡",
     ];
 
     const weight = [10, 10, 5, 8, 10, 10, 10, 3];
@@ -360,7 +360,7 @@ if (
 
   // 総括
   const summaryByRank = {
-    "えななん<:image07:1427209421683167333>(超最高)": "やるじゃん。ちょっと見直しちゃった🎶",
+    "えななん<:image07:1427209421683167333>(大大吉)": "やるじゃん。ちょっと見直しちゃった🎶",
     大吉: "ふふ、今の結構映えたんじゃない？✨",
     吉: "いい感じだったんじゃない？",
     中吉: "これくらいはできないとでしょ",
