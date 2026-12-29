@@ -75,6 +75,10 @@ app.listen(port, () => {
 console.log('🔄 Discord に接続中...');
 
 client.on('debug', message => {
+    // Heartbeat関連のログだけ非表示
+    if (message.toLowerCase().includes('heartbeat')) return;
+
+    // その他のデバッグログは表示
     console.log('[Discord DEBUG]', message);
 });
 
