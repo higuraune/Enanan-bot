@@ -114,20 +114,6 @@ client.login(process.env.DISCORD_TOKEN)
         console.error('❌ Discordログイン失敗:', error);
     });
 
-// 30秒後に接続状態を確認
-setTimeout(() => {
-    if (!client.isReady()) {
-        console.error('⚠️ BotがReadyになっていません');
-
-        console.log('Shard状態:',
-            [...client.ws.shards.values()].map(shard => ({
-                id: shard.id,
-                status: shard.status
-            }))
-        );
-    }
-}, 30000);
-
 // 次鯖の回答記録
 let nextServerVotes = {
   yes: [],
